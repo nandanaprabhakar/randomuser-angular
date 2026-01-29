@@ -1,0 +1,70 @@
+<div class="container">
+    <div class="row g-4 justify-content-center align-items-center min-vh-100">
+
+
+    @for (item of users; track $index) {
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="card shadow-4 border border-2 border-primary-subtle rounded-5 h-100 text-center">
+
+          <!-- Profile Image -->
+          <div class="pt-4">
+            <img [src]="item.picture.large"
+                 class="rounded-circle border border-3 border-primary shadow-2"
+                 width="120"
+                 height="120"
+                 alt="User Avatar">
+          </div>
+
+          <!-- Body -->
+          <div class="card-body">
+
+            <!-- Name -->
+            <h4 class="fw-bold mb-2 text-primary">
+              {{item.name.title}} {{item.name.first}} {{item.name.last}}
+            </h4>
+
+            <!-- Email -->
+            <p class="text-muted small mb-3">
+              <i class="fas fa-envelope me-2 text-primary"></i>
+              {{item.email}}
+            </p>
+
+            <!-- Phone -->
+            <p class="mb-1">
+              <i class="fas fa-phone-alt me-2 text-success"></i>
+              {{item.phone}}
+            </p>
+
+            <!-- Cell -->
+            <p class="mb-3">
+              <i class="fas fa-mobile-alt me-2 text-info"></i>
+              {{item.cell}}
+            </p>
+
+            <!-- Location Badge -->
+            <span class="badge bg-light text-dark border px-3 py-2">
+              <i class="fas fa-map-marker-alt me-1 text-danger"></i>
+              {{item.location.city}}, {{item.location.country}}
+            </span>
+
+          </div>
+
+          <!-- Footer Button -->
+          <div class="card-footer bg-transparent border-0 pb-4">
+            <button (click)="refresh()"
+                    class="btn btn-primary rounded-pill px-4 shadow-1">
+              <i class="fas fa-sync-alt me-2"></i>
+              Refresh User
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+</div>
